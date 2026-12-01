@@ -1,0 +1,33 @@
+# Entorno virtual y cachés de Python
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Archivos temporales
+.tmp/
+*.tmp
+*.log
+*.bak
+Thumbs.db
+.DS_Store
+
+# Credenciales y secretos
+.env
+.env.*
+.netrc
+*.pem
+*.key
+secrets.json
+secrets.*
+credentials.json
+credential*.json
+auth.json
+token*.txt
+
+# Configuración local del editor
+.vscode/
+.idea/
