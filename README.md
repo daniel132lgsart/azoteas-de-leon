@@ -1,10 +1,5 @@
 # Azoteas de León
 
-**Autor:** [COMPLETAR: nombre completo, materia, profesor y fecha de entrega]
-**Repositorio:** https://github.com/daniel132lgsart/azoteas-de-leon
-
-![Menú principal](vista_menu.png)
-
 ## Resumen
 
 Este README es la entrega del proyecto: un videojuego de plataformas 2D en pixel art, hecho en Python con `pygame-ce`. Neli, la mensajera, cruza las azoteas de León hasta la última función del cine. El juego tiene cinco niveles, un jefe final llamado el Centinela Chatarra, una cinemática de cierre, guardado local y pruebas automáticas.
@@ -15,10 +10,7 @@ Más abajo están el problema del que partimos, los objetivos, la solución con 
 
 ## Introducción: problema
 
-[COMPLETAR: describir el problema o la necesidad que pedía el enunciado del proyecto final. No lo escribo porque no aparece ni en el README ni en los archivos del repositorio.]
-
-Lo que sí sabemos es de dónde partimos. Empezamos con un prototipo de movimiento en `prototipo.py` y con un primer nivel, el 1-1. La idea era llegar a un juego completo y no quedarnos en una demo de un solo nivel. También queríamos que se pudiera jugar sin conexión y sin recursos externos.
-
+El proyecto final de la materia pedía hacer una aplicación en Python que juntara lo que fuimos aprendiendo durante el curso. Nosotros elegimos un videojuego porque nos obligaba a usar muchas cosas a la vez: leer el código, verificar que no existan errores en el código, guardar datos en un archivo y comprobar que todo el juego funcione. La necesidad era llegar a un programa completo y jugable, no solo a una demo de un nivel.
 ## Introducción: objetivos
 
 **Objetivo general:** construir un videojuego de plataformas jugable de principio a fin, en Python, con varios niveles, un jefe final y progreso guardado.
@@ -31,8 +23,6 @@ Lo que sí sabemos es de dónde partimos. Empezamos con un prototipo de movimien
 - Guardar el progreso, los mejores tiempos y los ajustes en un archivo local, con una ruta alternativa si falla el disco.
 - Escribir pruebas automáticas para comprobar que los niveles se pueden terminar y que el guardado funciona.
 - Generar el arte y el sonido con código, sin recursos de terceros.
-
-[COMPLETAR: contrastar estos objetivos con los que pedía el enunciado de la materia.]
 
 ## Solución y evidencia
 
@@ -153,17 +143,16 @@ Las capturas las dejamos en el repositorio:
 
 - Solo lo probamos en Windows, con Python 3.14.7. No revisamos Linux ni macOS.
 - Las rutas completas del 1-3, 1-4 y 1-5 no tienen prueba automática de entrada a puerta; dependen de nuestras partidas a mano.
-- [COMPLETAR: otras cosas que no implementamos o que sabemos que fallan.]
 
 ### Uso de IA
 
-El uso de IA fue autorizado para el proyecto. [COMPLETAR: en qué partes se usó y qué hicimos nosotros.] La versión final la revisamos y probamos nosotros antes de entregarla.
+El uso de IA fue autorizado para el proyecto. La versión final la revisamos y probamos nosotros antes de entregarla.
 
 ## Conclusiones
 
 ### Conclusiones generales
 
-Terminamos un juego que se puede abrir, jugar de principio a fin, vencer al jefe, ver el cierre y volver a abrirlo con el progreso guardado. Crecimos más de lo que pensábamos: acabamos con 28 archivos `.py` y 9,483 líneas, contando las pruebas. Lo más difícil fue mantener el orden cuando cada nivel traía mecánicas nuevas. [COMPLETAR: qué fue lo más difícil para ti y qué aprendiste de Python o de programación.]
+Terminamos un juego que se puede abrir, jugar de principio a fin, vencer al jefe, ver el cierre y volver a abrirlo con el progreso guardado. Crecimos más de lo que pensábamos: acabamos con 28 archivos `.py` y 9,483 líneas, contando las pruebas. Lo más difícil fue mantener el orden cuando cada nivel traía mecánicas nuevas. 
 
 ### Conclusiones particulares
 
@@ -171,7 +160,7 @@ Terminamos un juego que se puede abrir, jugar de principio a fin, vencer al jefe
 - El 1-2 es el único nivel con un bot de ruta completa. Dio 40.27 s, dentro del rango de 35–45 s que nos propusimos.
 - El guardado aguanta que falle una de las dos carpetas: hay una prueba que simula un error de permisos y comprueba que el progreso se recupera.
 - El arte y el sonido salieron del código, sin recursos externos.
-- Nos faltó probar con bots las rutas completas del 1-3, 1-4 y 1-5. También nos faltó revisar otros sistemas operativos. [COMPLETAR: qué mejorarías si tuvieras más tiempo.]
+- Nos faltó probar con bots las rutas completas del 1-3, 1-4 y 1-5. 
 
 ## Reproducibilidad
 
@@ -231,5 +220,3 @@ Funciona igual con `1-3`, `1-4` y `1-5`.
 .\.venv\Scripts\python.exe -B .\pruebas_13.py
 .\.venv\Scripts\python.exe -B .\pruebas_14.py
 ```
-
-[COMPLETAR: si probaste en Linux o macOS, agrega los comandos equivalentes. Nosotros solo documentamos Windows.]
