@@ -275,10 +275,25 @@ def probar_integracion():
     j.escena.actualizar(0.6)
     j.escena.manejar_evento(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_e))
     comprobar(isinstance(j.escena, escenas.CierreMundo),
-              "E mantenida/pulsada no cierra la pantalla")
-    j.escena.manejar_evento(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_SPACE))
+              "E mantenida/pulsada no salta la cinemática")
+
+    # Primera pulsación durante el paneo: muestra los créditos y no sale.
+    j.escena.fase = "pan"
+    j.escena.pan = 0.0
+    j.escena.primera_pulsacion = False
+    j.escena.tecla_suelta = True
+    j.escena.teclas_previas.clear()
+    j.escena.manejar_evento(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN))
+    comprobar(isinstance(j.escena, escenas.CierreMundo)
+              and j.escena.creditos_todos and j.escena.pan == 1.0,
+              "la primera pulsación en el paneo muestra todos los créditos")
+    j.escena.manejar_evento(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN))
+    comprobar(isinstance(j.escena, escenas.CierreMundo),
+              "mantener Enter no devuelve al menú")
+    j.escena.manejar_evento(pygame.event.Event(pygame.KEYUP, key=pygame.K_RETURN))
+    j.escena.manejar_evento(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN))
     comprobar(isinstance(j.escena, escenas.MenuPrincipal),
-              "una pulsación nueva de Espacio vuelve al menú")
+              "la segunda pulsación nueva vuelve al menú")
     comprobar(j.escena.progreso == 5 and j.escena.opciones == ["NIVELES", "AJUSTES", "SALIR"],
               "el menú reabierto muestra 5/5 y sin Continuar")
 

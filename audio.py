@@ -293,6 +293,73 @@ def _generar_musica_jefe():
     return pygame.mixer.Sound(buffer=_a_bytes(pista))
 
 
+def _generar_fanfarria_cierre():
+    """Fanfarria original de 8 bits, una sola vez, ~2,7 s."""
+    p = _nuevo_buffer(2.75)
+    # Llamada y respuesta de metales de consola.
+    notas = (
+        ("C5", 0.00, 0.16), ("E5", 0.17, 0.16), ("G5", 0.34, 0.16),
+        ("C6", 0.51, 0.34), ("G5", 0.88, 0.14), ("C6", 1.04, 0.22),
+        ("E6", 1.28, 0.30), ("D6", 1.60, 0.16), ("C6", 1.77, 0.42),
+        ("G5", 2.20, 0.18), ("C6", 2.39, 0.34),
+    )
+    for nota, inicio, duracion in notas:
+        _agregar(p, inicio, nota, duracion, 0.20, "cuadrada", 0.25, 0.005, 0.05)
+        _agregar(p, inicio, nota, duracion, 0.10, "triangulo", 0.5, 0.005, 0.05)
+    for nota, inicio in (("C3", 0.0), ("G2", 0.51), ("C3", 1.28), ("G2", 1.77), ("C3", 2.39)):
+        _agregar(p, inicio, nota, 0.55, 0.16, "triangulo", 0.5, 0.006, 0.08)
+    _agregar_ruido(p, 0.51, 0.06, 0.05, random.Random(22))
+    _agregar_ruido(p, 2.39, 0.08, 0.05, random.Random(23))
+    return pygame.mixer.Sound(buffer=_a_bytes(p))
+
+
+def _generar_musica_creditos():
+    """Melodía nostálgica de créditos, en bucle, sintetizada."""
+    bpm = 76.0
+    pulso = 60.0 / bpm
+    octavo = pulso / 2.0
+    compases = 8
+    total = int(compases * 4 * pulso * FRECUENCIA_MUESTREO) + 1
+    p = [0.0] * total
+    # Progresión Am - F - C - G, luego Am - F - G - C.
+    acordes = ("A2", "F2", "C3", "G2", "A2", "F2", "G2", "C3")
+    arpegios = (
+        ("A3", "C4", "E4", "C4"), ("F3", "A3", "C4", "A3"),
+        ("C3", "E3", "G3", "E3"), ("G2", "B2", "D3", "B2"),
+        ("A3", "C4", "E4", "C4"), ("F3", "A3", "C4", "A3"),
+        ("G2", "B2", "D3", "B2"), ("C3", "E3", "G3", "E3"),
+    )
+    melodia = (
+        "E5", "C5", "A4", "C5", "F5", "E5", "C5", "A4",
+        "G4", "C5", "E5", "G5", "D5", "B4", "G4", "B4",
+        "A4", "C5", "E5", "A5", "G5", "E5", "C5", "E5",
+        "D5", "C5", "B4", "G4", "C5", "E5", "G5", "E5",
+    )
+    for compas in range(compases):
+        base = compas * 4 * pulso
+        _agregar(p, base, acordes[compas], pulso * 3.3, 0.14, "triangulo", 0.5, 0.01, 0.10)
+        _agregar(p, base + 2 * pulso, acordes[compas], pulso * 1.7, 0.08, "seno", 0.5, 0.01, 0.08)
+        for i in range(8):
+            nota = arpegios[compas][i % 4]
+            _agregar(p, base + i * octavo, nota, octavo * 0.75, 0.045,
+                     "cuadrada", 0.125, 0.006, 0.05)
+    for i, nota in enumerate(melodia):
+        _agregar(p, i * (pulso / 2.0), nota, pulso * 0.46, 0.13,
+                 "cuadrada", 0.25, 0.008, 0.06)
+    # Percusión muy suave.
+    azar = random.Random(77)
+    for compas in range(compases):
+        base = compas * 4 * pulso
+        _agregar(p, base, "A1" if compas % 2 == 0 else "F1", 0.12, 0.12,
+                 "seno", 0.5, 0.004, 0.05)
+        _agregar_ruido(p, base + pulso, 0.04, 0.025, azar)
+    corte = int(0.01 * FRECUENCIA_MUESTREO)
+    for i in range(corte):
+        p[i] *= i / corte
+        p[-1 - i] *= i / corte
+    return pygame.mixer.Sound(buffer=_a_bytes(p))
+
+
 def _sonido_pulso():
     p = _nuevo_buffer(0.26)
     _agregar(p, 0.0, "A4", 0.06, 0.18, "cuadrada", 0.25)
@@ -397,6 +464,7 @@ class Audio:
         self.musicas = {
             "nivel": _generar_musica(),
             "jefe": _generar_musica_jefe(),
+            "creditos": _generar_musica_creditos(),
         }
         self.musica = self.musicas["nivel"]
         self.canal_musica = None
@@ -431,6 +499,7 @@ class Audio:
             "derrota_jefe": _sonido_derrota_jefe(),
             "menu": _sonido_menu(),
             "seleccion": _sonido_seleccion(),
+            "fanfarria_cierre": _generar_fanfarria_cierre(),
         }
         self._base_volumen = {}
         for nombre, sonido in self.sonidos.items():

@@ -9,6 +9,8 @@ El 1-1 conserva su mundo y su arte (nivel.py / arte.py); se envuelve sin
 modificar su recorrido. Los niveles 1-2 a 1-5 usan el motor de campaña.
 """
 
+from types import SimpleNamespace
+
 import pygame
 
 import arte
@@ -18,6 +20,7 @@ import campana_nivel
 import jefe
 import nivel
 import niveles_campana
+from movimiento import Jugador, Plataforma
 
 
 class Escena:
@@ -298,45 +301,132 @@ class ResultadoNivel(Escena):
 
 
 class CierreMundo(Escena):
-    """Cierre provisional e independiente del Mundo 1.
-
-    PUNTO DE ENTRADA PARA LA FUTURA CINEMÁTICA
-    ==========================================
-    Aquí se reemplazará esta pantalla estática por la cinemática. Las cuatro
-    fases futuras, en orden, son:
-      1. Destello de victoria y detención de la música de combate.
-      2. Caminata automática breve de Neli hacia el borde de la azotea con
-         cambio de iluminación.
-      3. Fundido a negro y paneo vertical sobre una ilustración pixel art de
-         León, Guanajuato, con el Arco de la Calzada, el Templo Expiatorio y
-         globos aerostáticos.
-      4. Créditos, mensaje «¡Gracias por jugar!» y opción de volver al menú.
-    En esta entrega no se implementa ninguna de esas cuatro fases: solo el
-    estado independiente, el guardado previo, el mensaje y el regreso al menú.
-    """
+    """Cinemática de victoria, postal de León y créditos finales."""
 
     NOMBRE_ESTADO = "cierre_mundo"
+    FANFARRIA = 2.75
+    FUNDIDO = 1.5
+    PANEO = 4.5
+    ENTRADA_CREDITOS = 0.26
+    TECLAS = (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE)
 
     def __init__(self, juego):
         super().__init__(juego)
-        self.bloqueo_entrada = 0.5
+        self.tiempo = 0.0
+        self.fase = "caminata"
+        self.fade = 0.0
+        self.pan = 0.0
+        self.creditos = 0
+        self.creditos_todos = False
+        self.creditos_inicio = 0.0
+        self.primera_pulsacion = False
+        self.tecla_suelta = True
         self.ya_salio = False
+        self.neli_fuera = False
+        self.postal = campana_arte.construir_postal_cierre()
+        self.negro = pygame.Surface((campana_arte.ANCHO, campana_arte.ALTO), pygame.SRCALPHA)
+        self.negro.fill((0, 0, 0))
+        self.neli = Jugador(160, 460)
+        self.suelos_neli = [Plataforma(0, 460, 1200, 80, "techo")]
+        self.paseo = SimpleNamespace(
+            jugador=self.neli,
+            suelos=self.suelos_neli,
+            paredes=[],
+            mundo_alto=540,
+            bateria_entregada=True,
+            cam_x=0,
+            cam_y=0,
+        )
+        # Una tecla que venía sostenida del combate no puede saltar la cinemática.
+        teclas = pygame.key.get_pressed()
+        self.teclas_previas = {key for key in self.TECLAS if teclas[key]}
+        self.tecla_suelta = not self.teclas_previas
+        # Corta la música de combate y una única fanfarria original.
+        self.juego.sonido.detener_musica()
+        self.juego.sonido.evento("fanfarria_cierre")
 
-    def actualizar(self, dt):
-        self.bloqueo_entrada = max(0.0, self.bloqueo_entrada - dt)
+    # ----- fases ----------------------------------------------------------
+
+    def _pulsar_primera(self):
+        self.primera_pulsacion = True
+        self.tecla_suelta = False
+        self.creditos_todos = True
+        self.creditos = 7
+        self.pan = 1.0
+        self.creditos_inicio = self.tiempo
+        self.fase = "creditos"
+
+    def _salir_al_menu(self):
+        if self.ya_salio:
+            return
+        self.ya_salio = True
+        self.juego.sonido.detener_musica()
+        self.juego.volver_al_menu()
 
     def manejar_evento(self, evento):
-        if self.ya_salio or evento.type != pygame.KEYDOWN:
+        if self.ya_salio:
             return
-        if self.bloqueo_entrada > 0:
+        if evento.type == pygame.KEYUP:
+            if evento.key in self.TECLAS:
+                self.teclas_previas.discard(evento.key)
+                self.tecla_suelta = True
             return
-        if evento.key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE):
-            self.ya_salio = True
-            self.juego.sonido.evento("seleccion")
-            self.juego.volver_al_menu()
+        if evento.type != pygame.KEYDOWN or evento.key not in self.TECLAS:
+            # Movimiento, salto, disparo y cualquier otra tecla quedan bloqueados.
+            return
+        if evento.key in self.teclas_previas:
+            return
+        if self.fase not in ("pan", "creditos"):
+            return
+        if not self.primera_pulsacion:
+            self._pulsar_primera()
+            return
+        if not self.tecla_suelta:
+            return
+        self._salir_al_menu()
+
+    # ----- actualización --------------------------------------------------
+
+    def actualizar(self, dt):
+        if self.ya_salio:
+            return
+        self.tiempo += dt
+        if self.fase == "caminata":
+            if not self.neli_fuera:
+                self.neli.actualizar(dt, 1, False, self.suelos_neli, [], 0.0, 1200.0)
+                if self.neli.rect.left > campana_arte.ANCHO + 28:
+                    self.neli_fuera = True
+            if self.neli_fuera and self.tiempo >= self.FANFARRIA:
+                self.fase = "fundido"
+                self.fade = 0.0
+        elif self.fase == "fundido":
+            self.fade = min(1.0, self.fade + dt / self.FUNDIDO)
+            if self.fade >= 1.0:
+                self.fase = "pan"
+                self.pan = 0.0
+                self.juego.sonido.iniciar_musica("creditos")
+        elif self.fase == "pan":
+            self.pan = min(1.0, self.pan + dt / self.PANEO)
+            if self.pan >= 1.0:
+                self.fase = "creditos"
+                self.creditos = 1
+                self.creditos_inicio = self.tiempo
+        elif self.fase == "creditos":
+            if not self.creditos_todos:
+                pasos = int(max(0.0, self.tiempo - self.creditos_inicio) / self.ENTRADA_CREDITOS)
+                self.creditos = min(7, 1 + pasos)
 
     def dibujar(self, pantalla):
-        campana_arte.dibujar_cierre(pantalla, 0)
+        if self.fase in ("caminata", "fundido"):
+            campana_arte.dibujar_paseo_cierre(pantalla, self.paseo, self.tiempo)
+            if self.fade > 0.0:
+                self.negro.set_alpha(round(self.fade * 255))
+                pantalla.blit(self.negro, (0, 0))
+        else:
+            campana_arte.dibujar_cierre(
+                pantalla, self.postal, self.pan, self.creditos,
+                self.tiempo, self.creditos_todos,
+            )
 
 
 # ---------------------------------------------------------------------------

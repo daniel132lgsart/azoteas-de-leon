@@ -650,23 +650,272 @@ def dibujar_resultado(pantalla, datos, opciones, seleccion):
                ANCHO // 2, 491, (255, 190, 140), 11, True, "centro_arriba")
 
 
-def dibujar_cierre(pantalla, seleccion):
-    _fondo_menu(pantalla, 5)
-    velo = pygame.Surface((ANCHO, ALTO), pygame.SRCALPHA)
-    velo.fill((6, 6, 12, 155))
-    pantalla.blit(velo, (0, 0))
-    _texto(pantalla, "Continuará", ANCHO // 2, 150, (247, 196, 86), 54, True, "centro_arriba")
-    _texto(pantalla, "Función de cine en construcción", ANCHO // 2, 232,
-           (242, 226, 193), 24, False, "centro_arriba")
-    opciones = ["Volver al menú principal"]
-    for i, etiqueta in enumerate(opciones):
-        y = 350
-        color = (255, 226, 150)
-        _panel(pantalla, (ANCHO // 2 - 210, y - 12, 420, 50), 200, (238, 196, 120))
-        pygame.draw.polygon(pantalla, (247, 196, 86),
-                            ((ANCHO // 2 - 172, y + 13), (ANCHO // 2 - 156, y + 4),
-                             (ANCHO // 2 - 156, y + 22)))
-        _texto(pantalla, etiqueta, ANCHO // 2, y, color, 18, True, "centro_arriba")
+ALTO_POSTAL = 960
+CREDITO_ORO = (255, 206, 88)
+CREDITO_BLANCO = (246, 242, 231)
+CREDITO_GRIS = (214, 219, 226)
+CREDITO_TINTA = (12, 10, 16)
+
+
+def _texto_sombra(pantalla, texto, x, y, color, tam=14, negrita=False, anclaje="centro_arriba"):
+    _texto(pantalla, texto, x + 2, y + 2, CREDITO_TINTA, tam, negrita, anclaje)
+    _texto(pantalla, texto, x, y, color, tam, negrita, anclaje)
+
+
+def _globo(pantalla, x, y, color, tam, fase):
+    if y < -90 or y > ALTO + 90:
+        return
+    x += int(math.sin(fase) * 4)
+    y += int(math.cos(fase * 0.8) * 3)
+    r = tam
+    pygame.draw.ellipse(pantalla, (14, 12, 22), (x - r - 2, y - r - 2, r * 2 + 4, r * 2 + 10))
+    pygame.draw.ellipse(pantalla, color, (x - r, y - r, r * 2, r * 2 + 6))
+    pygame.draw.ellipse(pantalla, (255, 226, 160), (x - r + 5, y - r + 4, 5, r))
+    pygame.draw.polygon(pantalla, (58, 34, 42), ((x - r + 3, y + r + 5), (x + r - 3, y + r + 5),
+                                                (x + 7, y + r + 17), (x - 7, y + r + 17)))
+    pygame.draw.line(pantalla, (64, 46, 44), (x - r + 5, y + r + 7), (x - 5, y + r + 16), 1)
+    pygame.draw.line(pantalla, (64, 46, 44), (x + r - 5, y + r + 7), (x + 5, y + r + 16), 1)
+
+
+def _globo_postal(pantalla, x, y, color, tam, tiempo):
+    _globo(pantalla, x, y, color, tam, tiempo * 0.8 + x * 0.01)
+
+
+def _don_chuy(pantalla, x, y):
+    tinta = (24, 16, 20)
+    # Espalda, sombrero y camisa.
+    pygame.draw.rect(pantalla, tinta, (x - 14, y + 18, 28, 34))
+    pygame.draw.rect(pantalla, (126, 82, 54), (x - 16, y + 20, 30, 5))
+    pygame.draw.rect(pantalla, (214, 188, 142), (x - 17, y + 26, 34, 5))
+    pygame.draw.rect(pantalla, (180, 144, 74), (x - 13, y + 5, 26, 8))
+    pygame.draw.rect(pantalla, (104, 74, 44), (x - 9, y + 13, 18, 7))
+    pygame.draw.rect(pantalla, (196, 158, 92), (x - 8, y + 19, 4, 5))
+    pygame.draw.rect(pantalla, tinta, (x - 11, y + 32, 8, 20))
+    pygame.draw.rect(pantalla, tinta, (x + 4, y + 32, 8, 20))
+    pygame.draw.rect(pantalla, (58, 42, 46), (x - 12, y + 52, 10, 5))
+    pygame.draw.rect(pantalla, (58, 42, 46), (x + 3, y + 52, 10, 5))
+    pygame.draw.circle(pantalla, (118, 82, 56), (x + 16, y + 24), 4)
+
+
+def _neli_postal(pantalla, x, y):
+    tinta = (18, 12, 18)
+    # Neli de espaldas, cabello, mochila y falda.
+    pygame.draw.rect(pantalla, tinta, (x - 12, y + 8, 24, 28))
+    pygame.draw.circle(pantalla, (42, 28, 34), (x, y + 4), 13)
+    pygame.draw.rect(pantalla, (44, 30, 36), (x - 13, y + 13, 26, 12))
+    pygame.draw.rect(pantalla, (238, 226, 202), (x - 10, y + 22, 20, 13))
+    pygame.draw.rect(pantalla, (62, 86, 126), (x - 16, y + 17, 9, 22))
+    pygame.draw.rect(pantalla, (92, 202, 222), (x - 14, y + 22, 5, 9))
+    pygame.draw.rect(pantalla, (37, 56, 82), (x - 12, y + 29, 24, 14))
+    pygame.draw.line(pantalla, (32, 48, 72), (x - 10, y + 43), (x - 12, y + 55), 5)
+    pygame.draw.line(pantalla, (32, 48, 72), (x + 10, y + 43), (x + 12, y + 55), 5)
+    pygame.draw.rect(pantalla, (74, 46, 36), (x - 15, y + 55, 10, 5))
+    pygame.draw.rect(pantalla, (74, 46, 36), (x + 5, y + 55, 10, 5))
+    pygame.draw.line(pantalla, (228, 202, 164), (x + 15, y + 25), (x + 22, y + 34), 2)
+
+
+def _frijol_postal(pantalla, x, y):
+    tinta = (8, 7, 12)
+    pygame.draw.ellipse(pantalla, tinta, (x - 22, y - 17, 44, 21))
+    pygame.draw.circle(pantalla, tinta, (x + 13, y - 26), 10)
+    pygame.draw.polygon(pantalla, tinta, ((x + 6, y - 32), (x + 8, y - 42), (x + 14, y - 33)))
+    pygame.draw.polygon(pantalla, tinta, ((x + 16, y - 33), (x + 21, y - 42), (x + 23, y - 30)))
+    pygame.draw.circle(pantalla, (236, 190, 88), (x + 16, y - 27), 2)
+    pygame.draw.line(pantalla, tinta, (x - 21, y - 10), (x - 34, y - 26), 3)
+    pygame.draw.line(pantalla, tinta, (x - 34, y - 26), (x - 30, y - 36), 3)
+
+
+def _postal_personajes(s):
+    y = 875
+    # Azotea de terracota y sombras.
+    _don_chuy(s, 112, y + 5)
+    _neli_postal(s, 182, y)
+    _frijol_postal(s, 268, y + 44)
+
+
+def construir_postal_cierre():
+    """Construye una sola vez la postal alta de León (960x960)."""
+    s = pygame.Surface((ANCHO, ALTO_POSTAL))
+    # Cielo en franjas.
+    franjas = (
+        (0, (22, 14, 46)), (110, (38, 18, 62)), (220, (72, 26, 82)),
+        (330, (130, 42, 92)), (420, (198, 72, 92)), (510, (246, 126, 88)),
+        (590, (252, 184, 108)), (650, (255, 216, 142)),
+    )
+    for i, (y, color) in enumerate(franjas):
+        y2 = franjas[i + 1][0] if i + 1 < len(franjas) else 700
+        pygame.draw.rect(s, color, (0, y, ANCHO, y2 - y))
+    azar = random.Random(19)
+    for _ in range(90):
+        x = azar.randrange(8, ANCHO - 8)
+        y = azar.randrange(8, 570)
+        tam = 1 if azar.random() < 0.7 else 2
+        color = (255, 250, 220) if azar.random() < 0.3 else (206, 190, 226)
+        pygame.draw.rect(s, color, (x, y, tam, tam))
+    # Cerros lejanos.
+    pygame.draw.polygon(s, (46, 32, 70), ((0, 650), (120, 560), (260, 620), (410, 548),
+                                          (560, 610), (700, 552), (850, 620), (960, 570), (960, 760), (0, 760)))
+    pygame.draw.polygon(s, (64, 42, 66), ((0, 690), (150, 630), (300, 680), (470, 610),
+                                          (650, 678), (820, 628), (960, 670), (960, 800), (0, 800)))
+    # Ciudad y ventanas.
+    for i in range(18):
+        x = -20 + i * 56
+        h = 50 + (i * 37) % 90
+        y = 790 - h
+        pygame.draw.rect(s, (40, 28, 50), (x, y, 50, h + 20))
+        for j in range(4):
+            if (i + j * 3) % 4 == 0:
+                pygame.draw.rect(s, (230, 170, 86), (x + 9 + (j % 2) * 20, y + 12 + (j // 2) * 22, 3, 4))
+    # Templo Expiatorio, derecha.
+    pygame.draw.rect(s, (48, 32, 54), (742, 690, 178, 140))
+    pygame.draw.rect(s, (72, 48, 64), (750, 650, 52, 180))
+    pygame.draw.rect(s, (72, 48, 64), (862, 650, 52, 180))
+    for tx in (750, 862):
+        pygame.draw.polygon(s, (60, 40, 58), ((tx, 650), (tx + 26, 540), (tx + 52, 650)))
+        pygame.draw.rect(s, (96, 68, 76), (tx + 20, 528, 12, 30))
+        pygame.draw.rect(s, (230, 180, 92), (tx + 23, 600, 4, 10))
+        pygame.draw.rect(s, (230, 180, 92), (tx + 23, 640, 4, 10))
+    for k in range(4):
+        pygame.draw.polygon(s, (88, 58, 70), ((800 + k * 18, 690), (808 + k * 18, 650), (816 + k * 18, 690)))
+    pygame.draw.rect(s, (210, 156, 86), (846, 720, 6, 12))
+    pygame.draw.circle(s, (240, 208, 144), (849, 716), 10, 2)
+    # Arco de la Calzada.
+    base_y = 850
+    pygame.draw.rect(s, (84, 56, 60), (370, 560, 220, 10))
+    pygame.draw.rect(s, (116, 76, 68), (382, 570, 46, 280))
+    pygame.draw.rect(s, (116, 76, 68), (532, 570, 46, 280))
+    pygame.draw.rect(s, (150, 102, 78), (390, 575, 30, 270))
+    pygame.draw.rect(s, (150, 102, 78), (540, 575, 30, 270))
+    pygame.draw.polygon(s, (84, 56, 60), ((430, 600), (480, 548), (530, 600)))
+    pygame.draw.rect(s, (52, 34, 44), (445, 620, 70, 230))
+    # Sol enmarcado.
+    pygame.draw.circle(s, (255, 210, 120), (480, 735), 42)
+    pygame.draw.circle(s, (255, 238, 170), (480, 735), 30)
+    pygame.draw.circle(s, (255, 248, 210), (480, 735), 22)
+    # Detalles y león.
+    for k in range(5):
+        pygame.draw.rect(s, (168, 120, 82), (382, 590 + k * 46, 46, 5))
+        pygame.draw.rect(s, (168, 120, 82), (532, 590 + k * 46, 46, 5))
+    pygame.draw.rect(s, (104, 70, 62), (412, 560, 136, 12))
+    pygame.draw.ellipse(s, (36, 26, 38), (458, 532, 46, 22))
+    pygame.draw.circle(s, (36, 26, 38), (505, 533), 11)
+    pygame.draw.rect(s, (36, 26, 38), (466, 552, 6, 10))
+    pygame.draw.rect(s, (36, 26, 38), (480, 552, 6, 10))
+    pygame.draw.line(s, (36, 26, 38), (512, 538), (522, 532), 3)
+    # Azotea de terracota en primer plano.
+    pygame.draw.rect(s, (94, 48, 42), (0, 810, ANCHO, 150))
+    pygame.draw.rect(s, (146, 78, 54), (0, 812, ANCHO, 10))
+    for y in range(828, 960, 16):
+        pygame.draw.line(s, (178, 96, 62), (0, y), (ANCHO, y), 2)
+    for x in range(-20, ANCHO + 20, 42):
+        pygame.draw.line(s, (70, 38, 38), (x, 822), (x + 18, 960), 2)
+    for x in range(0, ANCHO, 90):
+        pygame.draw.rect(s, (190, 104, 66), (x, 818, 66, 5))
+    # Cables y tinacos laterales.
+    for i in range(3):
+        y = 760 + i * 20
+        pygame.draw.line(s, (40, 30, 42), (0, y), (ANCHO, y + 8), 2)
+        for x in (90, 870):
+            pygame.draw.line(s, (46, 32, 40), (x, 700), (x, 840), 3)
+    for x in (58, 904):
+        pygame.draw.rect(s, (42, 34, 42), (x - 26, 760, 8, 60))
+        pygame.draw.rect(s, (42, 34, 42), (x + 18, 760, 8, 60))
+        pygame.draw.ellipse(s, (50, 64, 76), (x - 32, 724, 64, 30))
+        pygame.draw.rect(s, (50, 64, 76), (x - 32, 738, 64, 42))
+        pygame.draw.ellipse(s, (80, 108, 122), (x - 28, 728, 56, 12))
+    # Personajes y un pequeño farol.
+    _postal_personajes(s)
+    pygame.draw.rect(s, (26, 20, 24), (302, 792, 4, 52))
+    pygame.draw.polygon(s, (255, 206, 120), ((306, 798), (318, 804), (306, 812)))
+    pygame.draw.circle(s, (255, 220, 150), (304, 800), 10, 1)
+    return s
+
+
+def dibujar_paseo_cierre(pantalla, mundo, tiempo):
+    """Azotea final fija; Neli camina sola hacia la derecha."""
+    for i in range(72):
+        t = i / 71
+        color = arte.mezclar((32, 22, 54), (244, 132, 88), t)
+        pygame.draw.rect(pantalla, color, (0, i * 8, ANCHO, 9))
+    pygame.draw.circle(pantalla, (255, 210, 128), (760, 160), 54)
+    pygame.draw.circle(pantalla, (255, 234, 180), (760, 160), 42)
+    # Ciudad y cine al fondo.
+    for i in range(12):
+        x = -20 + i * 86
+        h = 100 + (i * 41) % 120
+        pygame.draw.rect(pantalla, (50, 38, 58), (x, 440 - h, 74, h))
+        for j in range(3):
+            if (i + j) % 2:
+                pygame.draw.rect(pantalla, (230, 170, 90), (x + 12 + j * 18, 350 - h + 20, 4, 5))
+    pygame.draw.rect(pantalla, (34, 24, 34), (680, 290, 260, 150))
+    pygame.draw.rect(pantalla, (200, 142, 78), (700, 300, 220, 8))
+    for i in range(8):
+        pygame.draw.circle(pantalla, (255, 218, 130), (706 + i * 28, 306), 3)
+    _texto(pantalla, "CINE", 810, 264, (255, 206, 94), 22, True, "centro_arriba")
+    # Tejado final.
+    pygame.draw.rect(pantalla, (88, 44, 40), (0, 460, ANCHO, 80))
+    pygame.draw.rect(pantalla, (150, 82, 58), (0, 460, ANCHO, 7))
+    for x in range(-20, ANCHO + 20, 46):
+        pygame.draw.line(pantalla, (70, 38, 38), (x, 466), (x + 24, 540), 2)
+    for y in range(478, 540, 16):
+        pygame.draw.line(pantalla, (180, 100, 64), (0, y), (ANCHO, y), 2)
+    for i in range(3):
+        pygame.draw.line(pantalla, (46, 34, 42), (0, 390 + i * 22), (ANCHO, 396 + i * 22), 2)
+    # Tinacos.
+    for x in (86, 888):
+        pygame.draw.rect(pantalla, (40, 32, 38), (x - 24, 390, 6, 70))
+        pygame.draw.rect(pantalla, (40, 32, 38), (x + 18, 390, 6, 70))
+        pygame.draw.ellipse(pantalla, (62, 82, 92), (x - 30, 360, 60, 26))
+        pygame.draw.rect(pantalla, (62, 82, 92), (x - 30, 373, 60, 32))
+    arte.dibujar_jugador(pantalla, mundo, 0)
+
+
+def _lineas_creditos():
+    return (
+        ("¡GRACIAS POR JUGAR!", 28, True, CREDITO_ORO),
+        ("UN JUEGO DE:", 17, True, CREDITO_BLANCO),
+        ("LEONARDO GAYTAN", 18, True, CREDITO_BLANCO),
+        ("EMILIANO ACOSTA", 18, True, CREDITO_BLANCO),
+        ("ISIS CERVANTES", 18, True, CREDITO_BLANCO),
+        ("PROYECTO ESCOLAR - 2026", 15, False, CREDITO_GRIS),
+        ("[ PRESIONA ENTER PARA VOLVER AL MENÚ ]", 12, False, CREDITO_GRIS),
+    )
+
+
+def dibujar_cierre(pantalla, postal, pan=1.0, creditos=0, tiempo=0.0, todos=False):
+    """Postal alta, paneo y créditos; el fondo estático ya viene construido."""
+    alto = postal.get_height()
+    offset = round(max(0.0, min(1.0, pan)) * max(0, alto - ALTO))
+    pantalla.blit(postal, (0, -offset))
+    for x, y, color, tam in ((232, 150, (240, 116, 118), 19),
+                             (470, 100, (236, 180, 92), 16),
+                             (712, 170, (116, 194, 190), 15),
+                             (832, 320, (220, 112, 128), 13),
+                             (392, 488, (244, 158, 94), 17),
+                             (606, 530, (120, 196, 172), 12),
+                             (154, 350, (126, 152, 214), 11)):
+        _globo_postal(pantalla, x, y - offset, color, tam, tiempo)
+    if creditos <= 0 and not todos:
+        return
+    visibles = len(_lineas_creditos()) if todos else max(0, min(len(_lineas_creditos()), creditos))
+    x = 624
+    y = 294
+    for indice, (texto, tam, negrita, color) in enumerate(_lineas_creditos()):
+        if indice >= visibles:
+            break
+        fuente = pygame.font.SysFont("consolas", tam, bold=negrita)
+        alto_linea = fuente.get_height()
+        if indice == 6:
+            brillo = 0.65 + 0.35 * math.sin(tiempo * 2.6)
+            color = (int(color[0] * brillo), int(color[1] * brillo), int(color[2] * brillo))
+        _texto_sombra(pantalla, texto, x, y, color, tam, negrita, "centro_arriba")
+        y += alto_linea + (7 if indice == 0 else 4)
+        if indice == 1:
+            y += 2
+        elif indice == 4:
+            y += 8
+        elif indice == 5:
+            y += 12
 
 
 # ---------------------------------------------------------------------------

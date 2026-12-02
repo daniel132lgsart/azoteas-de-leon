@@ -162,7 +162,21 @@ def main():
         "--desde-jefe", action="store_true",
         help="con --probar-nivel 1-5, empieza en la arena con el guante",
     )
+    parser.add_argument(
+        "--probar-ending", action="store_true",
+        help="abre la cinemática de cierre con un perfil temporal",
+    )
     args = parser.parse_args()
+
+    if args.probar_ending:
+        if args.probar_nivel or args.desde_jefe:
+            parser.error("--probar-ending no se combina con los otros modos")
+        j = Juego(perfil_temporal=True)
+        for indice in range(4):
+            j.guardado.completar(indice, 30.0)
+        j.entrar_cierre_mundo(45.0)
+        j.bucle()
+        return
 
     if args.probar_nivel:
         ids = {info.id: info.indice for info in campana.NIVELES}
