@@ -100,7 +100,7 @@ También se puede ganar tocando la palanca de corte del extremo derecho de la ar
 
 ### Decisiones técnicas
 
-- Usamos `pygame-ce==2.5.8`, que se importa como `pygame`. [COMPLETAR: por qué elegimos pygame-ce y no otra librería.]
+- Usamos `pygame-ce==2.5.8`, que se importa como `pygame`.Elegimos pygame-ce porque sirve para hacer juegos 2D en Python y se instala con un solo pip install. Es la versión que mantiene la comunidad de Pygame y se importa igual que Pygame normal.
 - El 1-1 conserva el recorrido que ya estaba aprobado. Los niveles nuevos usan otro motor (`campana_nivel.py`) para no romper lo que ya funcionaba.
 - Los tiempos de los niveles no hacen perder; solo muestran una referencia.
 - El arte se dibuja con Pygame y el audio se sintetiza en `audio.py`.
