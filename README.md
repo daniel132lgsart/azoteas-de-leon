@@ -10,8 +10,8 @@ Pygame. **Un mundo, cinco niveles y una sola dificultad.**
 Neli, la mensajera del barrio, cruza las azoteas hasta la última función de
 cine. El 1-1 conserva su recorrido aprobado: dos caminos, seis engranes
 opcionales, el viento, el banderín y el letrero **LEÓN**. Los niveles nuevos
-añaden toldos móviles, ráfagas de viento, el guante con pulso, un motor, un
-ventilador y el jefe final.
+añaden toldos móviles, ráfagas de viento, el guante de disparo, extractores, cables en cortocircuito y
+el Centinela Chatarra.
 
 | Nivel | Tema | Objetivo de recorrido |
 |---|---|---|
@@ -19,15 +19,15 @@ ventilador y el jefe final.
 | 1-2 | Los Andamios de la Obra | 40 s (35–45 s de recorrido) |
 | 1-3 | Cables y Vendaval | 45 s (40–50 s de recorrido) |
 | 1-4 | Luces de Marquesina | 50 s (45–55 s de recorrido) |
-| 1-5 | La última función | 45 s antes de la arena |
+| 1-5 | La Última Función | 45 s antes de la arena |
 
 Los objetivos de recorrido son suaves: muestran la referencia para un jugador
 que avanza por la ruta principal, pero **no hacen fallar el nivel**. Solo el
-jefe tiene un límite duro de 45 segundos.
+El combate del Centinela no tiene límite de tiempo.
 
 ![Entrada de la obra y cajas «?» en 1-2](vista_nivel_1-2.png)
 
-![El ventilador de 1-5](vista_nivel_1-5.png)
+![La Última Función: arsenal y extractores](vista_nivel_1-5.png)
 
 En el 1-1, al entregar la batería se encienden las letras y aparece la tarjeta
 **¡ENTREGADO!** con **Continuar**, **Repetir** y **Menú**. El recorrido, el
@@ -129,9 +129,7 @@ solo el espacio que ocupa). La pausa congela el ciclo. Los tiempos están en
 
 ![Tarjeta ¡ENTREGADO! del 1-1](vista_resultado_1-1.png)
 
-En el 1-5 Neli recoge el guante, abre el paso del motor con un pulso, detiene
-el ventilador para cruzar y llega al banderín de la arena. Allí empieza el
-combate; el 1-5 queda pendiente hasta que el jefe sea derrotado.
+En el 1-5 Neli abre la caja del **Guante ElÃ©ctrico de Disparo** y la de la BaterÃ­a de Alta Carga. Cada pulsaciÃ³n nueva de `E` lanza una chispa que rebota en el piso; solo puede haber dos activas. Las chispas apagan drones y cajas de extractores, y una chispa puede lanzar la carcasa de un blindado retraÃ­do. El recorrido combina cables en cortocircuito, cornisas frÃ¡giles, extractores que empujan y toldos mÃ³viles hasta el banderÃ­n de la arena. AllÃ­ empieza el combate; el 1-5 queda pendiente hasta la victoria.
 
 ## Controles
 
@@ -139,7 +137,7 @@ combate; el 1-5 queda pendiente hasta que el jefe sea derrotado.
 |---|---|
 | `←` `→` o `A` `D` | Mover y tomar carrera. |
 | `Espacio` | Saltar. Un toque salta bajo; mantenerlo salta más alto. Bajo una caja `?` hay que mantenerlo para golpearla desde abajo. |
-| `E` | Pulso del guante en 1-5 y en el combate. Cada acierto del jefe exige una pulsación nueva. |
+| `E` | Disparar la chispa del guante en 1-5 y en el combate. Cada chispa o pisotón del jefe cuenta una vez. |
 | `R` | Volver al último banderín (en los niveles; no en el jefe). |
 | `Esc` | Pausa. |
 | `Enter` o `Espacio` | Confirmar en menús, ajustes y tarjetas. |
@@ -158,26 +156,20 @@ el HUD del viento; colócate a sotavento de tinacos y chimeneas; salta con
 carrera para encadenar los drones; pisa las cornisas y salta de inmediato; en el
 salto final corre en la ráfaga turquesa.
 
-## Jefe final
+## Jefe final: el Centinela Chatarra
 
-El combate dura como máximo **45 segundos** y tiene cinco ventanas:
+Robot gigante de seguridad industrial en una pasarela metÃ¡lica. Tiene **6 puntos de vida** y patrulla de lado a lado. Antes de cada ataque anuncia quÃ© va a hacer:
 
-```
-(6, 9)  (15, 18)  (25, 28)  (33, 36)  (41, 45)
-```
+- Salto pesado: se eleva y deja pasar a Neli por debajo.
+- Plasma bajo: se esquiva saltando.
+- Plasma medio: se esquiva con la plataforma alta o con un salto ajustado.
+- Al terminar la secuencia, enfrÃ­a motores 2 s y baja la antena: un pisotÃ³n sobre ella resta 1 punto y hace rebotar a Neli.
 
-- Cada ventana admite un solo acierto.
-- Tres aciertos ganan el combate; el más temprano es en el segundo 25.
-- El tercer pulso válido en el cuadro del segundo 45 cuenta como victoria.
-- Un pulso posterior al límite se rechaza y termina en derrota.
-- Al perder, **Reintentar** vuelve al inicio de la arena con el guante, 45 s
-  nuevos y cero aciertos. No se guarda ni se abre el cierre.
-- La pausa congela el reloj del combate.
+Cada chispa que acierta resta 1 punto; seis aciertos ganan. Con 3 puntos entra una sola vez en **fase 2**: la turbina empuja a Neli hacia el borde y lanza chatarra en arco, anunciando la rÃ¡faga. No hay lÃ­mite de 45 s. TambiÃ©n se puede ganar tocando la **palanca de corte** del extremo derecho, aunque el jefe conserve sus 6 puntos: la pasarela cede y el Centinela cae. Ambas victorias llaman una sola vez a `Juego.entrar_cierre_mundo()`.
 
-Las cintas del jefe anuncian las ráfagas del ventilador. El conector se ilumina
-cuando hay una ventana disponible.
+Al perder, **Reintentar** devuelve a Neli al inicio de la arena con el guante, el jefe a 6 puntos, fase 1 y sin proyectiles. La pausa congela ataques, proyectiles y enfriamiento.
 
-![Combate del jefe final](vista_jefe.png)
+![El Centinela Chatarra en la arena](vista_jefe.png)
 
 ## Guardado y ajustes
 
@@ -242,6 +234,9 @@ puerta, usando un perfil temporal aislado (no toca el guardado real):
 .\.venv\Scripts\python.exe .\juego.py --probar-nivel 1-2
 .\.venv\Scripts\python.exe .\juego.py --probar-nivel 1-3
 .\.venv\Scripts\python.exe .\juego.py --probar-nivel 1-4
+.\.venv\Scripts\python.exe .\juego.py --probar-nivel 1-5
+.\.venv\Scripts\python.exe .\juego.py --probar-nivel 1-5 --desde-jefe
+.\.venv\Scripts\python.exe .\juego.py --probar-ending
 ```
 
 Si todavía no existe el entorno virtual:
@@ -279,14 +274,11 @@ los seis engranes, la caída al toldo de rescate y el letrero.
 
 `pruebas_campana.py` comprueba:
 
-- bots de ruta de 1-2, 1-3, 1-4 y 1-5, con los tiempos impresos;
-- que el bot recoge el guante, activa el motor y detiene el ventilador;
-- victoria del jefe desde el segundo 25, tercer pulso en el 45 y rechazo
-  posterior;
-- combate completo moviendo a Neli hasta el conector con controles normales;
-- derrota, Reintentar y pausa;
-- 1-5 pendiente hasta vencer, guardado antes de esperar, cierre y 5/5;
-- tarjeta **¡ENTREGADO!** del 1-1.
+- bots de humo de 1-2, 1-3, 1-4 y 1-5;
+- guante, dos chispas mÃ¡ximo, caja y reactivaciÃ³n del extractor a los 3 s;
+- Centinela: chispa real, pisotÃ³n en la antena, fase 2, palanca, derrota y reintento;
+- 1-5 pendiente hasta vencer, guardado antes de esperar, cierre Ãºnico y 5/5;
+- tarjeta **Â¡ENTREGADO!** del 1-1.
 
 `pruebas_12.py` comprueba la ruta inferior completa con controles reales, la
 caja de batería, la rotura del tabique, la pasarela secreta, la carcasa del
@@ -318,7 +310,7 @@ Tiempos medidos por los bots de ruta:
 | 1-2 | 40.27 s | 40 s (rango 35–45 s) |
 | 1-3 | humo de puerta 0.02 s | 45 s |
 | 1-4 | humo de puerta 0.02 s | 50 s |
-| 1-5 | 25.38 s (hasta la arena) | 45 s |
+| 1-5 | humo de arena 0.02 s | 45 s |
 
 Los bots son una referencia de ruta; un primer recorrido humano suele tardar
 más por la lectura de cintas, toldos y ventanas.
@@ -331,37 +323,20 @@ puerta en 6,4 s, con 3 engranes.
 
 ## Cierre del Mundo 1
 
-Al vencer al jefe se guarda el 1-5 y se abre una pantalla provisional e
-independiente:
+Al vencer al Centinela se guarda el 1-5 y se abre la cinemÃ¡tica:
 
-- **Continuará**
-- **Función de cine en construcción**
-- **Volver al menú principal**
+1. Fanfarria original de 8 bits y caminata automÃ¡tica de Neli hacia la derecha, sin controles, con la cÃ¡mara fija.
+2. Fundido a negro de 1,5 s.
+3. Postal alta de LeÃ³n: paneo de 4,5 s desde el cielo y los globos hasta el Arco de la Calzada, el Templo Expiatorio, la azotea y los personajes.
+4. CrÃ©ditos progresivos con la melodÃ­a de cierre en bucle.
 
-![Cierre provisional del Mundo 1](vista_cierre.png)
+![CrÃ©ditos y postal de LeÃ³n](vista_cierre.png)
 
-Para volver al menú hace falta una pulsación **nueva** de `Enter` o `Espacio`.
-Mantener `Espacio` desde el último salto o `E` desde el pulso ganador no
-cierra la pantalla; tampoco la cierra el propio `E`. El guardado se escribe
-antes de cualquier espera: si cierras el juego desde **Continuará** y lo
-vuelves a abrir, el menú ya muestra **5/5**.
+Durante el paneo, una pulsaciÃ³n nueva de `Enter` o `Espacio` termina el paneo y muestra todos los crÃ©ditos. Mantenerla no sale. Una segunda pulsaciÃ³n nueva, despuÃ©s de soltarla, vuelve al menÃº y detiene la melodÃ­a. `E` se ignora y una tecla sostenida desde el combate no salta la cinemÃ¡tica. El guardado se escribe antes de la fanfarria: si cierras durante la cinemÃ¡tica, al volver el menÃº ya muestra **5/5**.
 
-La pantalla no tiene arte de cinemática, animación ni créditos. En
-`escenas.py`, la clase `CierreMundo` contiene el comentario con las cuatro
-fases futuras, todavía sin implementar.
-
-## Punto de entrada de la futura cinemática
-
-El enlace real es:
-
+```powershell
+.\.venv\Scripts\python.exe .\juego.py --probar-ending
 ```
-juego.py  ->  Juego.entrar_cierre_mundo()
-                ->  escenas.py  ->  class CierreMundo  (NOMBRE_ESTADO = "cierre_mundo")
-```
-
-El jefe solo comunica la victoria. `Juego.entrar_cierre_mundo()` guarda el
-1-5, detiene la música y abre `CierreMundo`. Esa clase es el lugar donde se
-reemplazará la pantalla provisional por las cuatro fases de la cinemática.
 
 ## Archivos del proyecto
 
@@ -370,18 +345,17 @@ reemplazará la pantalla provisional por las cuatro fases de la cinemática.
   `CierreMundo`.
 - `nivel.py`, `movimiento.py`, `arte.py`: el 1-1 original, congelado.
 - `campana.py`: metadatos de los cinco niveles y objetivos.
-- `campana_nivel.py`: motor de 1-2 a 1-5: toldos, viento, guante, motor,
-  ventilador, banderines, metas, cámara vertical y estado de 1-2.
-- `campana_mecanicas.py`: cajas, batería, engranes, drones, robots
-  compactadores, ductos, techos, tabique y zona secreta de 1-2.
+- `campana_nivel.py`: motor de 1-2 a 1-5: viento, cornisas, cables, extractores, chispas, guante, banderines, metas y cámara vertical.
+- `campana_mecanicas.py`: cajas, batería, engranes, drones, robots, cornisas frágiles, cables, chispas y extractores.
 - `niveles_campana.py`: construcción geométrica de cada nivel nuevo.
 - `campana_arte.py`: arte de los temas nuevos, HUD, menús, jefe y cierre.
 - `campana_arte_obra.py`: arte específico de Los Andamios de la Obra.
 - `campana_arte_vendaval.py`: arte específico de Cables y Vendaval.
 - `campana_arte_marquesina.py`: arte nocturno de Luces de Marquesina.
-- `config_vendaval.py`: valores ajustables de viento y cornisas de 1-3.
-- `config_marquesina.py`: tiempos ajustables de los cables de 1-4.
-- `jefe.py`: ventanas, reloj, pulsos y resultado del combate.
+- `campana_arte_funcion.py`: arte de La Última Función.
+- `campana_arte_centinela.py`: Centinela Chatarra y su arena.
+- `config_vendaval.py`, `config_marquesina.py`: valores ajustables de viento/cornisas y cables.
+- `jefe.py`: combate del Centinela Chatarra.
 - `guardado.py`: JSON local, progreso, mejores tiempos, ajustes y fallback
   entre `%APPDATA%` y `%LOCALAPPDATA%`.
 - `audio.py`: música y efectos sintetizados; pista de jefe y efectos nuevos.
