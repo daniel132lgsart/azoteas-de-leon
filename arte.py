@@ -118,9 +118,9 @@ def visible(x, ancho, cam_x):
     return x + ancho > cam_x - 80 and x < cam_x + ANCHO + 80
 
 
-def dibujar_sombra(pantalla, mundo, cx):
+def dibujar_sombra(pantalla, mundo, cx, cy=0):
     jugador = mundo.jugador
-    suelo = float(ALTO)
+    suelo = float(getattr(mundo, "mundo_alto", ALTO))
     for plataforma in mundo.suelos:
         p = plataforma.rect
         if (jugador.rect.right > p.left and jugador.rect.left < p.right
@@ -128,7 +128,8 @@ def dibujar_sombra(pantalla, mundo, cx):
             suelo = min(suelo, float(p.top))
     sombra = pygame.Surface((26, 8), pygame.SRCALPHA)
     pygame.draw.ellipse(sombra, (18, 12, 20, 75), (0, 0, 26, 8))
-    pantalla.blit(sombra, (jugador.rect.centerx - cx - 13, round(suelo) - 5))
+    pantalla.blit(sombra, (jugador.rect.centerx - cx - 13,
+                           round(suelo) - 5 - cy))
 
 
 # ---------------------------------------------------------------------------
@@ -761,9 +762,9 @@ def _dibujar_particulas(pantalla, mundo, cx):
 # Neli
 # ---------------------------------------------------------------------------
 
-def dibujar_jugador(pantalla, mundo, cx):
+def dibujar_jugador(pantalla, mundo, cx, cy=0):
     jugador = mundo.jugador
-    dibujar_sombra(pantalla, mundo, cx)
+    dibujar_sombra(pantalla, mundo, cx, cy)
     s = pygame.Surface((24, 40), pygame.SRCALPHA)
 
     def r(x, y, ancho_rect, alto_rect, color):
@@ -852,7 +853,7 @@ def dibujar_jugador(pantalla, mundo, cx):
 
     if jugador.facing < 0:
         s = pygame.transform.flip(s, True, False)
-    pantalla.blit(s, (jugador.rect.x - cx, jugador.rect.y))
+    pantalla.blit(s, (jugador.rect.x - cx, jugador.rect.y - cy))
 
 
 # ---------------------------------------------------------------------------
@@ -947,7 +948,7 @@ def dibujar_final(pantalla, mundo):
 # Dibujo completo
 # ---------------------------------------------------------------------------
 
-def dibujar(pantalla, mundo, pausa=False):
+def dibujar(pantalla, mundo, pausa=False, mostrar_final=True, mostrar_pausa=True):
     cx = round(mundo.cam_x)
     dibujar_cielo(pantalla, mundo)
 
@@ -1020,9 +1021,9 @@ def dibujar(pantalla, mundo, pausa=False):
         dibujar_hud(pantalla, mundo)
     elif pausa:
         dibujar_hud(pantalla, mundo)
-    if pausa:
+    if pausa and mostrar_pausa:
         dibujar_pausa(pantalla)
-    elif mundo.estado == "fin":
+    elif mundo.estado == "fin" and mostrar_final:
         dibujar_final(pantalla, mundo)
 
     if mundo.fade > 0:

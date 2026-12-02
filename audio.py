@@ -250,6 +250,137 @@ def _sonido_victoria():
     return pygame.mixer.Sound(buffer=_a_bytes(p))
 
 
+
+def _generar_musica_jefe():
+    bpm = 132.0
+    pulso = 60.0 / bpm
+    octavo = pulso / 2.0
+    compases = 4
+    total = int(compases * 4 * pulso * FRECUENCIA_MUESTREO) + 1
+    pista = [0.0] * total
+
+    melodia = (
+        "D5", "F5", "A5", "G5", "F5", "E5", "D5", "C5",
+        "D5", "F5", "A5", "C6", "A5", "G5", "F5", "E5",
+        "D5", "A4", "D5", "F5", "E5", "D5", "C5", "A4",
+        "A#4", "D5", "F5", "E5", "D5", "C5", "A#4", "A4",
+    )
+    for i, nota in enumerate(melodia):
+        _agregar(pista, i * octavo, nota, octavo * 0.86, 0.13,
+                 "cuadrada", 0.25, 0.005, 0.04)
+
+    bajos = ("D2", "D2", "A#2", "A2")
+    for compas in range(compases):
+        base = compas * 4 * pulso
+        _agregar(pista, base, bajos[compas], pulso * 1.7, 0.22, "triangulo")
+        _agregar(pista, base + 2 * pulso, bajos[compas], pulso * 1.7, 0.16, "triangulo")
+        _agregar(pista, base, "D4", pulso * 3.7, 0.035, "sierra")
+
+    azar = random.Random(17)
+    for compas in range(compases):
+        base = compas * 4 * pulso
+        for beat in range(4):
+            _agregar(pista, base + beat * pulso, "D1", 0.08, 0.20, "seno", 0.5, 0.002, 0.02)
+        _agregar_ruido(pista, base + 1 * pulso, 0.06, 0.09, azar)
+        _agregar_ruido(pista, base + 3 * pulso, 0.06, 0.09, azar)
+        for i in range(8):
+            _agregar_ruido(pista, base + i * octavo, 0.02, 0.03, azar)
+
+    corte = int(0.006 * FRECUENCIA_MUESTREO)
+    for i in range(corte):
+        pista[i] *= i / corte
+        pista[-1 - i] *= i / corte
+    return pygame.mixer.Sound(buffer=_a_bytes(pista))
+
+
+def _sonido_pulso():
+    p = _nuevo_buffer(0.26)
+    _agregar(p, 0.0, "A4", 0.06, 0.18, "cuadrada", 0.25)
+    _agregar(p, 0.05, "E5", 0.08, 0.18, "cuadrada", 0.25)
+    _agregar(p, 0.12, "A5", 0.12, 0.16, "seno")
+    return pygame.mixer.Sound(buffer=_a_bytes(p))
+
+
+def _sonido_guante():
+    p = _nuevo_buffer(0.38)
+    for i, nota in enumerate(("C5", "E5", "G5", "C6")):
+        _agregar(p, i * 0.07, nota, 0.20, 0.13, "cuadrada", 0.25)
+    return pygame.mixer.Sound(buffer=_a_bytes(p))
+
+
+def _sonido_motor():
+    p = _nuevo_buffer(0.45)
+    _agregar(p, 0.0, "D2", 0.40, 0.18, "sierra")
+    _agregar(p, 0.12, "A2", 0.30, 0.14, "cuadrada", 0.5)
+    return pygame.mixer.Sound(buffer=_a_bytes(p))
+
+
+def _sonido_ventilador_off():
+    p = _nuevo_buffer(0.45)
+    _agregar(p, 0.0, "A4", 0.10, 0.14, "cuadrada", 0.5)
+    _agregar(p, 0.10, "E4", 0.10, 0.14, "cuadrada", 0.5)
+    _agregar(p, 0.20, "A3", 0.20, 0.14, "triangulo")
+    _agregar_ruido(p, 0.0, 0.20, 0.06, random.Random(7))
+    return pygame.mixer.Sound(buffer=_a_bytes(p))
+
+
+def _sonido_ventilador_on():
+    p = _nuevo_buffer(0.35)
+    _agregar(p, 0.0, "A3", 0.10, 0.12, "triangulo")
+    _agregar(p, 0.10, "E4", 0.10, 0.12, "cuadrada", 0.5)
+    _agregar(p, 0.20, "A4", 0.12, 0.12, "cuadrada", 0.5)
+    return pygame.mixer.Sound(buffer=_a_bytes(p))
+
+
+def _sonido_meta():
+    p = _nuevo_buffer(0.65)
+    for i, nota in enumerate(("C5", "E5", "G5", "C6")):
+        _agregar(p, i * 0.09, nota, 0.28, 0.16, "cuadrada", 0.25)
+    return pygame.mixer.Sound(buffer=_a_bytes(p))
+
+
+def _sonido_nivel_completo():
+    p = _nuevo_buffer(1.1)
+    for i, nota in enumerate(("C5", "E5", "G5", "C6", "G5", "C6")):
+        _agregar(p, i * 0.11, nota, 0.40, 0.15, "cuadrada", 0.25)
+    return pygame.mixer.Sound(buffer=_a_bytes(p))
+
+
+def _sonido_alerta():
+    p = _nuevo_buffer(0.28)
+    _agregar(p, 0.0, "A5", 0.08, 0.14, "cuadrada", 0.25)
+    _agregar(p, 0.14, "A5", 0.08, 0.14, "cuadrada", 0.25)
+    return pygame.mixer.Sound(buffer=_a_bytes(p))
+
+
+def _sonido_golpe_jefe():
+    p = _nuevo_buffer(0.35)
+    _agregar(p, 0.0, "C4", 0.10, 0.20, "sierra")
+    _agregar_ruido(p, 0.0, 0.12, 0.15, random.Random(12))
+    _agregar(p, 0.10, "C6", 0.10, 0.13, "cuadrada", 0.25)
+    return pygame.mixer.Sound(buffer=_a_bytes(p))
+
+
+def _sonido_derrota_jefe():
+    p = _nuevo_buffer(0.6)
+    for i, nota in enumerate(("E4", "C4", "A3")):
+        _agregar(p, i * 0.14, nota, 0.25, 0.16, "triangulo")
+    return pygame.mixer.Sound(buffer=_a_bytes(p))
+
+
+def _sonido_menu():
+    p = _nuevo_buffer(0.08)
+    _agregar(p, 0.0, "E5", 0.05, 0.08, "cuadrada", 0.5)
+    return pygame.mixer.Sound(buffer=_a_bytes(p))
+
+
+def _sonido_seleccion():
+    p = _nuevo_buffer(0.18)
+    _agregar(p, 0.0, "A5", 0.08, 0.13, "cuadrada", 0.25)
+    _agregar(p, 0.07, "E6", 0.10, 0.12, "cuadrada", 0.25)
+    return pygame.mixer.Sound(buffer=_a_bytes(p))
+
+
 class Audio:
     def __init__(self):
         if pygame.mixer.get_init() is None:
@@ -257,16 +388,22 @@ class Audio:
         formato = pygame.mixer.get_init()
         if formato is None:
             raise RuntimeError("sin audio")
-        # El juego usa mono; si el sistema abrió estéreo, se reinicia el mixer.
         if formato[0] != FRECUENCIA_MUESTREO or formato[2] != 1:
             pygame.mixer.quit()
             pygame.mixer.init(FRECUENCIA_MUESTREO, -16, 1, 512)
         pygame.mixer.set_num_channels(24)
 
         self.activo = True
-        self.musica = _generar_musica()
-        self.musica.set_volume(0.30)
+        self.musicas = {
+            "nivel": _generar_musica(),
+            "jefe": _generar_musica_jefe(),
+        }
+        self.musica = self.musicas["nivel"]
         self.canal_musica = None
+        self.nombre_musica = None
+        self.volumen_musica = 0.7
+        self.volumen_efectos = 0.8
+
         self.sonidos = {
             "salto": _sonido_salto(),
             "aterrizaje": _sonido_aterrizaje(),
@@ -281,22 +418,59 @@ class Audio:
             "enchufe": _sonido_enchufe(),
             "foco": _sonido_foco(),
             "victoria": _sonido_victoria(),
+            "pulso": _sonido_pulso(),
+            "guante": _sonido_guante(),
+            "motor": _sonido_motor(),
+            "ventilador_off": _sonido_ventilador_off(),
+            "ventilador_on": _sonido_ventilador_on(),
+            "meta": _sonido_meta(),
+            "nivel_completo": _sonido_nivel_completo(),
+            "alerta": _sonido_alerta(),
+            "golpe_jefe": _sonido_golpe_jefe(),
+            "victoria_jefe": _sonido_victoria(),
+            "derrota_jefe": _sonido_derrota_jefe(),
+            "menu": _sonido_menu(),
+            "seleccion": _sonido_seleccion(),
         }
+        self._base_volumen = {}
+        for nombre, sonido in self.sonidos.items():
+            self._base_volumen[nombre] = 0.22 if nombre == "paso" else 0.55
         self.letras = [_sonido_letra(i) for i in range(4)]
-        for sonido in self.sonidos.values():
-            sonido.set_volume(0.55)
-        self.sonidos["paso"].set_volume(0.22)
-        for sonido in self.letras:
-            sonido.set_volume(0.55)
+        self._base_letras = 0.55
         self.indice_letra = 0
+        self._aplicar_volumen_efectos()
 
-    def iniciar_musica(self):
+    def _volumen_musica_actual(self):
+        return min(1.0, 0.32 * (self.volumen_musica / 0.7))
+
+    def _aplicar_volumen_musica(self):
+        if self.canal_musica is not None:
+            self.canal_musica.set_volume(self._volumen_musica_actual())
+
+    def _aplicar_volumen_efectos(self):
+        factor = self.volumen_efectos / 0.8
+        for nombre, sonido in self.sonidos.items():
+            sonido.set_volume(min(1.0, self._base_volumen[nombre] * factor))
+        for sonido in self.letras:
+            sonido.set_volume(min(1.0, self._base_letras * factor))
+
+    def set_volumen_musica(self, valor):
+        self.volumen_musica = max(0.0, min(1.0, float(valor)))
+        self._aplicar_volumen_musica()
+
+    def set_volumen_efectos(self, valor):
+        self.volumen_efectos = max(0.0, min(1.0, float(valor)))
+        self._aplicar_volumen_efectos()
+
+    def iniciar_musica(self, nombre="nivel"):
         if not self.activo:
             return
+        if nombre not in self.musicas:
+            nombre = "nivel"
         self.detener_musica()
-        self.canal_musica = self.musica.play(loops=-1)
-        if self.canal_musica:
-            self.canal_musica.set_volume(0.30)
+        self.nombre_musica = nombre
+        self.canal_musica = self.musicas[nombre].play(loops=-1)
+        self._aplicar_volumen_musica()
 
     def detener_musica(self):
         if not self.activo:
@@ -304,6 +478,7 @@ class Audio:
         if self.canal_musica is not None:
             self.canal_musica.stop()
             self.canal_musica = None
+            self.nombre_musica = None
 
     def pausar(self):
         if self.activo and self.canal_musica is not None:
@@ -316,7 +491,7 @@ class Audio:
     def evento(self, nombre):
         if not self.activo:
             return
-        if nombre == "enchufe":
+        if nombre in ("enchufe", "meta", "arena"):
             self.detener_musica()
         if nombre == "letra":
             self.letras[self.indice_letra].play()
@@ -331,13 +506,13 @@ class Audio:
             return
         self.detener_musica()
         self.indice_letra = 0
-        self.iniciar_musica()
+        self.iniciar_musica("nivel")
 
 
 class AudioSilencioso:
     activo = False
 
-    def iniciar_musica(self):
+    def iniciar_musica(self, nombre="nivel"):
         pass
 
     def detener_musica(self):
@@ -353,6 +528,12 @@ class AudioSilencioso:
         pass
 
     def reiniciar(self):
+        pass
+
+    def set_volumen_musica(self, valor):
+        pass
+
+    def set_volumen_efectos(self, valor):
         pass
 
 

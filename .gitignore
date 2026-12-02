@@ -15,6 +15,17 @@ __pycache__/
 Thumbs.db
 .DS_Store
 
+# Guardados y carpetas temporales de las pruebas
+azoteas_pruebas_*/
+azoteas_pruebas13_*/
+azoteas_pruebas12_*/
+azoteas_probar_*/
+azoteas_jefe_*/
+azoteas_test_*/
+azoteas_guardado_*/
+.tmp_appdata/
+no_guardar.json
+
 # Credenciales y secretos
 .env
 .env.*
@@ -31,3 +42,4 @@ token*.txt
 # Configuración local del editor
 .vscode/
 .idea/
+azoteas_pruebas14_*/
