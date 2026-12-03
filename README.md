@@ -2,7 +2,7 @@
 
 ## Resumen
 
-Este README es la entrega del proyecto: un videojuego de plataformas 2D en pixel art, hecho en Python con `pygame-ce`. Neli, la mensajera, cruza las azoteas de León hasta la última función del cine. El juego tiene cinco niveles, un jefe final llamado el Centinela Chatarra, una cinemática de cierre, guardado local y pruebas automáticas.
+Este README es la entrega del proyecto final de programación. Consiste en un videojuego de plataformas 2D en pixel art, hecho en Python con `pygame-ce`. Se trata de Neli, la mensajera, recorre las azoteas de León hasta la última función del cine. El juego tiene cinco niveles, un jefe final llamado el Centinela Chatarra, una cinemática de cierre, guardado local y pruebas automáticas.
 
 El código quedó en 28 archivos `.py` y 9,483 líneas, contando las pruebas. El arte y el sonido no se descargaron de ningún lado: se dibujan y se sintetizan con el propio código.
 
@@ -10,25 +10,24 @@ Más abajo están el problema del que partimos, los objetivos, la solución con 
 
 ## Introducción: problema
 
-El proyecto final de la materia pedía hacer una aplicación en Python que juntara lo que fuimos aprendiendo durante el curso. Nosotros elegimos un videojuego porque nos obligaba a usar muchas cosas a la vez: leer el código, verificar que no existan errores en el código, guardar datos en un archivo y comprobar que todo el juego funcione. La necesidad era llegar a un programa completo y jugable, no solo a una demo de un nivel.
+El proyecto final de la materia pedía hacer una aplicación en Python que juntara lo que fuimos aprendiendo durante el curso. Nosotros elegimos un videojuego porque un compañero del equipo comentó sobre Mario Bros días antes y además con esta propuesta podíamos implemetar muchos conceptos que aprendimos en clase como leer el código, verificar que no existan errores en este, guardar datos en un archivo, que deepseek o la IA en general nos ayudara a seguir como este modelo de Mario Bros,comprobar que todo el juego funcione, etc. Lo que se necesitabamos era llegar a un programa completo y jugable, no sólo una demo de un nivel.
 ## Introducción: objetivos
 
-**Objetivo general:** construir un videojuego de plataformas jugable de principio a fin, en Python, con varios niveles, un jefe final y progreso guardado.
-
+**Objetivo general:** desarrollar un juego de plataformas completamente jugable, en Python, con varios niveles, un jefe final y progreso guardado.
 **Objetivos particulares:**
 
-- Hacer un movimiento de personaje con carrera y salto de altura variable: un toque salta bajo y mantenerlo salta más alto.
+- Hacer un movimiento de personaje con carrera y salto de altura variable: un toque para saltar bajo y mantenerlo para saltar más alto.
 - Construir cinco niveles con mecánicas distintas: toldos móviles, viento, cornisas que caen, cables en cortocircuito, extractores y un guante que dispara chispas.
-- Hacer un jefe final con puntos de vida, dos fases y ataques anunciados.
+- Crear un jefe final con puntos de vida, dos fases y ataques anunciados.
 - Guardar el progreso, los mejores tiempos y los ajustes en un archivo local, con una ruta alternativa si falla el disco.
-- Escribir pruebas automáticas para comprobar que los niveles se pueden terminar y que el guardado funciona.
+-  Escribir tests automáticos para verificar que los niveles se pueden terminar y que el guardado funciona.
 - Generar el arte y el sonido con código, sin recursos de terceros.
 
 ## Solución y evidencia
 
 ### Cómo está organizado el código
 
-Tratamos de separar las cosas para no tener todo en un solo archivo, aunque `campana_arte.py` y `campana_nivel.py` terminaron bastante grandes (unos 47 KB y 40 KB). Los archivos principales son estos:
+Tratamos de separar las cosas para no tener todo en un solo archivo, aunque `campana_arte.py` y `campana_nivel.py` terminaron siendo bastante grandes unos 47 KB y otros con 40 KB. Los archivos principales son estos:
 
 | Archivo | Para qué sirve |
 |---|---|
