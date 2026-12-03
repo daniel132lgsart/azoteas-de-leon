@@ -18,7 +18,7 @@ El proyecto final de la materia pedía hacer una aplicación en Python que junta
 
 - Hacer un movimiento de personaje con carrera y salto de altura variable: un toque para saltar bajo y mantenerlo para saltar más alto.
 - Construir cinco niveles con mecánicas distintas: toldos móviles, viento, cornisas que caen, cables en cortocircuito, extractores y un guante que dispara chispas.
-- Crear un jefe final con puntos de vida, dos fases y ataques anunciados.
+- Crear un jefe final con puntos de vida, dos fases y que se vea cuando atacará.
 - Guardar el progreso, los mejores tiempos y los ajustes en un archivo local, con una ruta alternativa si falla el disco.
 -  Escribir tests automáticos para verificar que los niveles se pueden terminar y que el guardado funciona.
 - Generar el arte y el sonido con código, sin recursos de terceros.
@@ -28,23 +28,19 @@ El proyecto final de la materia pedía hacer una aplicación en Python que junta
 ### Cómo está organizado el código
 
 Tratamos de separar las cosas para no tener todo en un solo archivo, aunque `campana_arte.py` y `campana_nivel.py` terminaron siendo bastante grandes unos 47 KB y otros con 40 KB. Los archivos principales son estos:
-
-| Archivo | Para qué sirve |
-|---|---|
-| `juego.py` | Arranca la aplicación, maneja la escena activa, la pantalla completa y el audio. |
-| `escenas.py` | Menú, selector de niveles, ajustes, controles, partidas, jefe y cierre. |
-| `nivel.py`, `movimiento.py`, `arte.py` | El nivel 1-1 y su movimiento; conserva el recorrido que ya estaba aprobado. |
-| `campana.py` | Datos de los cinco niveles y sus tiempos objetivo. |
-| `campana_nivel.py` | Motor de los niveles 1-2 a 1-5: viento, cornisas, cables, extractores, chispas y cámara vertical. |
-| `campana_mecanicas.py` | Cajas, batería, engranes, drones, robots, cables y extractores. |
-| `niveles_campana.py` | Construcción de cada nivel nuevo. |
-| `jefe.py` | Combate del Centinela Chatarra. |
-| `guardado.py` | Guardado en JSON y ruta alternativa. |
-| `audio.py` | Música y efectos sintetizados. |
-| `campana_arte*.py` | Arte de cada tema, HUD, jefe y cierre. |
-| `config_vendaval.py`, `config_marquesina.py` | Valores ajustables del viento, las cornisas y los cables. |
-| `pruebas_*.py`, `bots_12.py` | Pruebas automáticas y un bot que recorre el 1-2. |
-
+`juego.py`:Arranca la aplicación, maneja la escena activa, la pantalla completa y el audio.
+`escenas.py`: Menú, selector de niveles, ajustes, controles, partidas, jefe y cierre.
+`nivel.py`, `movimiento.py`, `arte.py`: El nivel 1-1 y su movimiento; conserva el recorrido que ya estaba aprobado.
+`campana.py`: Datos de los cinco niveles y sus tiempos objetivo. 
+`campana_nivel.py`: Motor de los niveles 1-2 a 1-5: viento, cornisas, cables, extractores, chispas y cámara vertical.
+`campana_mecanicas.py`: Cajas, batería, engranes, drones, robots, cables y extractores.
+`niveles_campana.py`: Construcción de cada nivel nuevo.
+`jefe.py`: Combate del Centinela Chatarra.
+`guardado.py`: Guardado en JSON y ruta alternativa. 
+`audio.py`: Música y efectos sintetizados.
+`campana_arte*.py`: Arte de cada tema, HUD, jefe y cierre.
+`config_vendaval.py`, `config_marquesina.py`: Valores ajustables del viento, las cornisas y los cables.
+`pruebas_*.py`, `bots_12.py`: Pruebas automáticas y un bot que recorre el 1-2.
 ### Los niveles
 
 | Nivel | Tema | Tiempo objetivo |
