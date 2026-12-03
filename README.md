@@ -107,12 +107,13 @@ Es posible ganar activando la palanca al final derecho de la arena. Esa victoria
 
 ### Resultados
 
-Se corrieron las seis suites en Windows con Python 3.14.7. Todas terminaron sin fallos y los tiempos de los bots son estos, aqui esta el nivel, el resultado por bot y el objetivo de tiempo:
+Si se corrieron las seis suites en Windows con Python 3.14.7 y todas terminaron sin fallos.
+Los tiempos de los bots son estos, aqui esta el nivel, el resultado por bot y el objetivo de tiempo:
 
-| 1-2, 40.27 s, 40 s (rango 35–45 s) 
-| 1-3 | 0.02 s (humo de puerta) | 45 s 
-| 1-4 | 0.02 s (humo de puerta), 50 s 
-| 1-5 | 0.02 s (humo de arena), 45 s 
+- 1-2, 40.27 s, 40 s (rango 35–45 s) 
+- 1-3, 0.02 s (humo de puerta), 45 s 
+- 1-4, 0.02 s (humo de puerta), 50 s 
+- 1-5, 0.02 s (humo de arena), 45 s 
 
 Solo el 1-2 tiene un bot que recorre el nivel completo. En el 1-3, 1-4 y 1-5 la ruta completa la validamos jugando. Un primer recorrido humano tarda más que el bot, sobre todo por leer las cintas de viento y los toldos.
 
@@ -127,17 +128,17 @@ Las capturas las dejamos en el repositorio:
 ### Limitaciones
 
 - Solo lo probamos en Windows, con Python 3.14.7. No revisamos Linux ni macOS.
-- Las rutas completas del 1-3, 1-4 y 1-5 no tienen prueba automática de entrada a puerta; dependen de nuestras partidas a mano.
-
+- En los niveles 1-3, 1-4 y 1-5, comprobamos que se puede llegar de inicio a fin jugando nosotros mismos, porque no tenemos pruebas automáticas que cubran todo el recorrido.
 ### Uso de IA
 
-El uso de IA fue autorizado para el proyecto. La versión final la revisamos y probamos nosotros antes de entregarla.
+El uso de IA fue autorizado para este proyecto. La versión final del juego la revisamos todo el equipo y la probamos antes de entregarla.
 
 ## Conclusiones
 
 ### Conclusiones generales
 
-Terminamos un juego que se puede abrir, jugar de principio a fin, vencer al jefe, ver el cierre y volver a abrirlo con el progreso guardado. Crecimos más de lo que pensábamos: acabamos con 28 archivos `.py` y 9,483 líneas, contando las pruebas. Lo más difícil fue mantener el orden cuando cada nivel traía mecánicas nuevas. 
+Terminamos un juego que se puede abrir, jugar de principio a fin, vencer al jefe, ver el cierre y volver a abrirlo con el progreso guardado. Nos impresiono como la inteligencia artificial puede hacer muchisimos proyectos y muy bien terminados.
+Al final, el proyecto quedó en 28 archivos .py y 9,483 líneas de código, incluidas las pruebas. Lo que más nos costó fue mantener el código organizado cuando cada nivel traía mecánicas nuevas. 
 
 ### Conclusiones particulares
 
@@ -149,7 +150,7 @@ Terminamos un juego que se puede abrir, jugar de principio a fin, vencer al jefe
 
 ## Reproducibilidad
 
-Lo probamos en **Windows con PowerShell**. La versión con la que trabajamos fue **Python 3.14.7** con **`pygame-ce==2.5.8`**. No probamos versiones anteriores de Python ni otros sistemas operativos.
+Lo probamos en Windows con PowerShell. La versión con la que trabajamos fue Python 3.14.7 con `pygame-ce==2.5.8`. No probamos versiones anteriores de Python ni otros sistemas operativos.
 
 **1. Clonar el repositorio**
 
@@ -185,7 +186,7 @@ py -3 -m venv .venv
 
 ### Abrir un nivel directo
 
-Estos comandos usan un perfil temporal y no tocan el guardado real:
+Puedes ejecutar estos comandos con tranquilidad porque usan un perfil temporal y tu partida guardada queda intacta.
 
 ```powershell
 .\.venv\Scripts\python.exe .\juego.py --probar-nivel 1-2
