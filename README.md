@@ -27,51 +27,55 @@ El proyecto final de la materia pedía hacer una aplicación en Python que junta
 
 ### Cómo está organizado el código
 
-Tratamos de separar las cosas para no tener todo en un solo archivo, aunque `campana_arte.py` y `campana_nivel.py` terminaron siendo bastante grandes unos 47 KB y otros con 40 KB. Los archivos principales son estos:
-`juego.py`:Arranca la aplicación, maneja la escena activa, la pantalla completa y el audio.
-`escenas.py`: Menú, selector de niveles, ajustes, controles, partidas, jefe y cierre.
-`nivel.py`, `movimiento.py`, `arte.py`: El nivel 1-1 y su movimiento; conserva el recorrido que ya estaba aprobado.
-`campana.py`: Datos de los cinco niveles y sus tiempos objetivo. 
-`campana_nivel.py`: Motor de los niveles 1-2 a 1-5: viento, cornisas, cables, extractores, chispas y cámara vertical.
-`campana_mecanicas.py`: Cajas, batería, engranes, drones, robots, cables y extractores.
-`niveles_campana.py`: Construcción de cada nivel nuevo.
-`jefe.py`: Combate del Centinela Chatarra.
-`guardado.py`: Guardado en JSON y ruta alternativa. 
-`audio.py`: Música y efectos sintetizados.
-`campana_arte*.py`: Arte de cada tema, HUD, jefe y cierre.
-`config_vendaval.py`, `config_marquesina.py`: Valores ajustables del viento, las cornisas y los cables.
-`pruebas_*.py`, `bots_12.py`: Pruebas automáticas y un bot que recorre el 1-2.
+Tratamos de separar las cosas para no tener todo en un solo archivo, aunque `campana_arte.py` y `campana_nivel.py` terminaron siendo bastante grandes unos 47 KB y otros con 40 KB. 
+Los archivos principales son estos:
+Los archivos principales son estos:
+
+- `juego.py`: Arranca la aplicación y maneja la escena activa, la pantalla completa y el audio.
+- `escenas.py`: Incluye el menú, el selector de niveles, los ajustes, los controles, las partidas, el jefe y el cierre.
+- `nivel.py`, `movimiento.py` y `arte.py`: En conjunto, manejan el nivel 1-1 y su movimiento.
+- `campana.py`: Contiene los datos de los cinco niveles y sus tiempos objetivo.
+- `campana_nivel.py`: Maneja los niveles 1-2 a 1-5, con viento, cornisas, cables, extractores, chispas y cámara vertical.
+- `campana_mecanicas.py`: Maneja las cajas, la batería, los engranes, los drones, los robots, los cables y los extractores.
+- `niveles_campana.py`: Define cómo se construye cada nivel nuevo.
+- `jefe.py`: Maneja el combate contra Centinela Chatarra.
+- `guardado.py`: Guarda las partidas en JSON y maneja la ruta alternativa.
+- `audio.py`: Contiene la música y los efectos sintetizados.
+- `campana_arte*.py`: Contienen el arte de cada tema, del HUD, del jefe y del cierre.
+- `config_vendaval.py` y `config_marquesina.py`: Contienen valores ajustables para el viento, las cornisas y los cables.
+- `pruebas_*.py`: Contienen las pruebas automáticas.
+- `bots_12.py`: Incluye un bot que recorre el nivel 1-2.
 ### Los niveles
+Estos son los niveles que decidimos implementar en el juego, lo escribiremos como nivel seguido del tema de cada uno y su tiempo objetivo:
+- 1-1: El letrero de León, sin límite.
+- 1-2: Los Andamios de la Obra, 40 s.
+- 1-3: Cables y Vendaval, 45 s.
+- 1-4: Luces de Marquesina, 50 s.
+- 1-5: La Última Función, 45 s antes de la arena del jefe.
 
-| Nivel | Tema | Tiempo objetivo |
-|---|---|---|
-| 1-1 | El letrero de León | Sin límite |
-| 1-2 | Los Andamios de la Obra | 40 s |
-| 1-3 | Cables y Vendaval | 45 s |
-| 1-4 | Luces de Marquesina | 50 s |
-| 1-5 | La Última Función | 45 s antes de la arena del jefe |
-
-Los tiempos son una referencia suave. No hacen perder el nivel. El combate contra el Centinela tampoco tiene límite.
+Los tiempos son solo una referencia para cada nivel. No te hacen perder el nivel y el combate contra el Centinela tampoco tiene límite.
 
 ![Entrada de la obra en el 1-2](vista_nivel_1-2.png)
 
 ### 1-2: Los Andamios de la Obra
 
-La ruta normal dura entre 35 y 45 segundos. Tiene toldos móviles, cajas `?`, una batería que rompe tabiques, robots que se retraen y una pasarela secreta. El nivel tiene 5 engranes. La ruta normal y la ruta de la pasarela terminan en la misma puerta.
+El trayecto normalmente dura entre 35 y 45 segundos. El nivel cuenta con 5 engranajes, toldos móviles, cajas `?`, robots que se repliegan, una batería que rompe tabiques y una pasarela secreta. 
+Además, la ruta normal y la ruta de la pasarela terminan en la misma puerta.
 
 El bot del 1-2 sí recorre la ruta completa. Las demás pruebas de ruta son de humo, no bots completos.
 
 ### 1-3: Cables y Vendaval
 
-Aquí el viento es la mecánica central. Las cintas rojas apuntan a la izquierda y las turquesas a la derecha; la inclinación y el HUD ayudan a leerlas sin depender solo del color.
+En este lugar el viento es la mecánica principal. El HUD y la inclinación ayudan a leer las cintas de color rojo y turquesa, que están a la izquierda y a la derecha, respectivamente, sin depender únicamente del color.
 
-El tramo de las cornisas cambió durante el desarrollo. Ahora tiene **ocho cornisas frágiles** que caen 1,2 segundos después de pisarlas y **una plataforma metálica fija** en `x=3980–4120`, justo antes de la cornisa de `x=4130`. Esa placa sirve de descanso y no se cae. Las demás cornisas conservan su cuenta de 1,2 s.
+Durante el desarrollo la sección de las cornisas sufrió modificaciones. Ahora tiene ocho cornisas frágiles que se caen un segundo y dos décimas después de ser pisadas y una plataforma metálica fija en `x=3980-4120`, justo antes de la cornisa de `x=4130`. Esa placa es estable y sirve como descanso. Las otras cornisas mantienen su cuenta de 1,2 s.
 
 ![Cables y Vendaval, 1-3](vista_nivel_1-3.png)
 
 ### 1-4: Luces de Marquesina
 
-Es la subida antes del cine. Hay cables en cortocircuito, cajas, un tabique opcional, un robot blindado, tres drones limpiadores y dos rutas que se juntan: abajo con cornisas frágiles, arriba con más engranes y cables. El banderín está en una azotea segura.
+Es la subida antes del cine. Hay cables en cortocircuito, cajas, un tabique opcional, un robot blindado, tres drones de limpieza y dos rutas que se cruzan que es la de abajo que cuenta con cornisas delicadas, y la otra, la de arriba, tiene más engranajes y cables.
+El banderín está en una azotea segura.
 
 El cable en cortocircuito dura 3,5 segundos: 1,5 apagado, 0,5 de aviso y 1,5 encendido. El aviso no hace daño; el encendido sí.
 
@@ -79,9 +83,8 @@ El cable en cortocircuito dura 3,5 segundos: 1,5 apagado, 0,5 de aviso y 1,5 enc
 
 ### 1-5: La Última Función
 
-Neli recoge el Guante Eléctrico de Disparo y la Batería de Alta Carga. Cada pulsación nueva de `E` lanza una chispa que rebota en el piso. Solo puede haber dos chispas activas. Las chispas apagan drones y cajas de extractores, y una chispa puede lanzar la carcasa de un blindado retraído.
-
-El recorrido combina cables, cornisas frágiles, extractores que empujan y toldos móviles hasta el banderín de la arena. Los extractores se apagan 3 segundos cuando una chispa acierta su caja. Al llegar a la arena empieza el combate; el 1-5 queda pendiente hasta vencer al Centinela.
+En este nivel Neli toma el Guante Eléctrico de Disparo junto a la Batería de Alta Carga. Presionar E hace que una chispa rebote contra el suelo y solamente puede existir dos chispas activas a la vez. Estas chispas desactivan drones además de cajas de extractores, incluso una puede lanzar la carcasa de un blindado retraído.
+El recorrido combina cables, cornisas frágiles, extractores que empujan y toldos móviles hasta el banderín de la arena. Los extractores se apagan 3 segundos cuando una chispa acierta su caja. Al llegar a la arena empieza el combate; el 1-5 queda pendiente hasta derrotar al Centinela.
 
 ![La Última Función, 1-5](vista_nivel_1-5.png)
 
