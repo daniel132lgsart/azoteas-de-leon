@@ -83,16 +83,16 @@ El cable en cortocircuito dura 3,5 segundos: 1,5 apagado, 0,5 de aviso y 1,5 enc
 
 ### 1-5: La Última Función
 
-En este nivel Neli toma el Guante Eléctrico de Disparo junto a la Batería de Alta Carga. Presionar E hace que una chispa rebote contra el suelo y solamente puede existir dos chispas activas a la vez. Estas chispas desactivan drones además de cajas de extractores, incluso una puede lanzar la carcasa de un blindado retraído.
+En este nivel Neli toma el Guante Eléctrico de Disparo junto a la Batería de Alta Carga. Presionar E hace que una chispa rebote contra el suelo y solamente puede existir dos chispas activas a la vez. Estas chispas desactivan drones además de desactivar cajas de extractores, incluso una puede lanzar la carcasa de un blindado retraído.
 El recorrido combina cables, cornisas frágiles, extractores que empujan y toldos móviles hasta el banderín de la arena. Los extractores se apagan 3 segundos cuando una chispa acierta su caja. Al llegar a la arena empieza el combate; el 1-5 queda pendiente hasta derrotar al Centinela.
 
 ![La Última Función, 1-5](vista_nivel_1-5.png)
 
 ### El jefe final
 
-El Centinela Chatarra tiene 6 puntos de vida y avisa antes de atacar: salto pesado, plasma bajo y plasma medio. Cuando se enfría, un pisotón en la antena le quita un punto. Cada chispa que acierta también resta uno. Al llegar a 3 puntos entra una sola vez en una segunda fase, con turbina y chatarra en arco.
+El Centinela Chatarra tiene 6 puntos de vida y avisa antes de atacar: salto pesado, plasma bajo y plasma medio. Cuando se enfría, un pisotón en la antena le quita un punto. Cada chispa que acierta también le resta un punto. Al llegar a 3 puntos entra una sola vez en una segunda fase, con turbina y chatarra en arco.
 
-También se puede ganar tocando la palanca de corte del extremo derecho de la arena. Esa victoria funciona incluso si el jefe conserva los 6 puntos. Las dos victorias llaman una sola vez a `Juego.entrar_cierre_mundo()`.
+Es posible ganar activando la palanca al final derecho de la arena. Esa victoria es valida aunque el jefe tenga sus 6 puntos intactos todavia. Las dos victorias llaman una sola vez a `Juego.entrar_cierre_mundo()`.
 
 ![El Centinela Chatarra](vista_jefe.png)
 
@@ -107,25 +107,12 @@ También se puede ganar tocando la palanca de corte del extremo derecho de la ar
 
 ### Resultados
 
-Corrí las seis suites en Windows con Python 3.14.7. Todas terminaron sin fallos:
+Se corrieron las seis suites en Windows con Python 3.14.7. Todas terminaron sin fallos y los tiempos de los bots son estos, aqui esta el nivel, el resultado por bot y el objetivo de tiempo:
 
-| Suite | Resultado |
-|---|---|
-| `pruebas_nivel.py` | Todas las pruebas pasaron. |
-| `pruebas_campana.py` | Todas las pruebas de campaña pasaron. |
-| `pruebas_guardado.py` | Todas las pruebas de guardado pasaron. |
-| `pruebas_12.py` | Todo OK. |
-| `pruebas_13.py` | Todo OK. |
-| `pruebas_14.py` | Todo OK. |
-
-Los tiempos de los bots son estos:
-
-| Nivel | Resultado del bot | Objetivo |
-|---|---:|---:|
-| 1-2 | 40.27 s | 40 s (rango 35–45 s) |
-| 1-3 | 0.02 s (humo de puerta) | 45 s |
-| 1-4 | 0.02 s (humo de puerta) | 50 s |
-| 1-5 | 0.02 s (humo de arena) | 45 s |
+| 1-2, 40.27 s, 40 s (rango 35–45 s) 
+| 1-3 | 0.02 s (humo de puerta) | 45 s 
+| 1-4 | 0.02 s (humo de puerta), 50 s 
+| 1-5 | 0.02 s (humo de arena), 45 s 
 
 Solo el 1-2 tiene un bot que recorre el nivel completo. En el 1-3, 1-4 y 1-5 la ruta completa la validamos jugando. Un primer recorrido humano tarda más que el bot, sobre todo por leer las cintas de viento y los toldos.
 
